@@ -1,0 +1,18 @@
+name: WMS regression
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  regression:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build the application image
+        run: docker compose -f compose.test.yaml build tests
+      - name: Run isolated regression tests
+        run: docker compose -p wms-ci -f compose.test.yaml run --rm tests
+      - name: Stop isolated database
+        if: always()
+        run: docker compose -p wms-ci -f compose.test.yaml down

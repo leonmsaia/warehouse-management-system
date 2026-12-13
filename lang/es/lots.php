@@ -1,0 +1,30 @@
+<?php
+
+return [
+    'title' => 'Lotes',
+    'lot_number' => 'Número de Lote',
+    'purchase_order' => 'Orden de Compra',
+    'receipt' => 'Recepción',
+    'product' => 'Producto',
+    'warehouse' => 'Almacén',
+    'location' => 'Ubicación',
+    'quantity' => 'Cantidad',
+    'unit_cost' => 'Costo Unitario',
+    'total_cost' => 'Costo Total',
+    'received_date' => 'Fecha de Recepción',
+    'expiry_date' => 'Fecha de Expiración',
+    'payment_status' => 'Estado de Pago',
+    'paid_amount' => 'Monto Pagado',
+    'remaining_amount' => 'Monto Pendiente',
+    'paid_date' => 'Fecha de Pago',
+    'notes' => 'Notas',
+    'pending' => 'Pendiente',
+    'paid' => 'Pagado',
+    'partial' => 'Parcial',
+    'register_payment' => 'Registrar Pago',
+    'payment_registered_successfully' => 'Pago registrado exitosamente.',
+    'view_lots' => 'Ver Lotes',
+    'no_lots_found' => 'No se encontraron lotes.',
+    'search_placeholder' => 'Buscar por número de lote, producto...',
+];
+

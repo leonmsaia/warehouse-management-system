@@ -1,0 +1,31 @@
+<?php
+
+return [
+    'title' => 'Clientes',
+    'customer' => 'Cliente',
+    'create_customer' => 'Crear Cliente',
+    'edit_customer' => 'Editar Cliente',
+    'name' => 'Nombre',
+    'legal_name' => 'Razón Social',
+    'tax_id' => 'CUIT / ID Fiscal',
+    'email' => 'Correo Electrónico',
+    'phone' => 'Teléfono',
+    'billing_address' => 'Dirección de Facturación',
+    'shipping_address' => 'Dirección de Envío',
+    'payment_terms' => 'Términos de Pago',
+    'cash' => 'Contado',
+    'net_7' => 'Neto 7 días',
+    'net_15' => 'Neto 15 días',
+    'net_30' => 'Neto 30 días',
+    'status' => 'Estado',
+    'active' => 'Activo',
+    'inactive' => 'Inactivo',
+    'information' => 'Información',
+    'created_successfully' => 'Cliente creado exitosamente.',
+    'updated_successfully' => 'Cliente actualizado exitosamente.',
+    'deleted_successfully' => 'Cliente eliminado exitosamente.',
+    'no_customers_found' => 'No se encontraron clientes.',
+    'search_placeholder' => 'Buscar por nombre, email, CUIT...',
+    'all_status' => 'Todos los Estados',
+];
+

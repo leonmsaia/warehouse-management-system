@@ -1,0 +1,53 @@
+<?php
+use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\Api\V1\WmsController;
+use App\Http\Middleware\ApiTokenRequired;
+use App\Http\Middleware\ApiIdempotency;
+Route::prefix('v1')->middleware(['auth:sanctum',ApiTokenRequired::class,'throttle:120,1',ApiIdempotency::class])->group(function () {
+    Route::get('/me',[WmsController::class,'me']);
+    foreach (['products','brands','tags','attributes','categories','customers','suppliers','warehouses','locations'] as $resource) {
+        Route::get('/'.$resource,[WmsController::class,'index'])->defaults('resource',$resource);
+        Route::get('/'.$resource.'/{id}',[WmsController::class,'show'])->defaults('resource',$resource)->whereNumber('id');
+        Route::post('/'.$resource,[WmsController::class,'store'])->defaults('resource',$resource);
+        Route::patch('/'.$resource.'/{id}',[WmsController::class,'update'])->defaults('resource',$resource)->whereNumber('id');
+        Route::delete('/'.$resource.'/{id}',[WmsController::class,'destroy'])->defaults('resource',$resource)->whereNumber('id');
+    }
+    Route::post('/attributes/{attribute}/values',[WmsController::class,'attributeValueCreate']);
+    Route::patch('/attributes/{attribute}/values/{value}',[WmsController::class,'attributeValueUpdate']);
+    Route::delete('/attributes/{attribute}/values/{value}',[WmsController::class,'attributeValueDelete']);
+    Route::put('/products/{product}/tags',[WmsController::class,'productTags']);
+    Route::put('/products/{product}/attributes',[WmsController::class,'productAttributes']);
+    Route::delete('/tokens/current',[WmsController::class,'revokeToken']);
+    Route::get('/stock',[WmsController::class,'stock']);
+    Route::get('/stock/{stock}',[WmsController::class,'stockDetail']);
+    Route::get('/stock/{stock}/counts',[WmsController::class,'counts']);
+    Route::post('/stock/{stock}/count',[WmsController::class,'count']);
+    Route::post('/stock/movements',[WmsController::class,'movement']);
+    Route::get('/movements',[WmsController::class,'movements']);
+    Route::get('/lots',[WmsController::class,'lots']);
+    Route::get('/lots/{lot}/movements',[WmsController::class,'lotMovements']);
+    Route::get('/lots/{lot}',[WmsController::class,'lot']);
+    Route::get('/inbound-orders',[WmsController::class,'inboundIndex']);
+    Route::post('/inbound-orders',[WmsController::class,'inboundCreate']);
+    Route::get('/inbound-orders/{order}',[WmsController::class,'inboundShow']);
+    Route::post('/inbound-orders/{order}/confirm',[WmsController::class,'inboundConfirm']);
+    Route::post('/inbound-orders/{order}/cancel',[WmsController::class,'inboundCancel']);
+    Route::post('/inbound-orders/{order}/receipts',[WmsController::class,'receiptCreate']);
+    Route::get('/receipts',[WmsController::class,'receiptIndex']);
+    Route::get('/receipts/{receipt}',[WmsController::class,'receiptShow']);
+    Route::post('/receipts/{receipt}/receive',[WmsController::class,'receive']);
+    Route::get('/outbound-orders',[WmsController::class,'outboundIndex']);
+    Route::post('/outbound-orders',[WmsController::class,'outboundCreate']);
+    Route::get('/outbound-orders/{order}',[WmsController::class,'outboundShow']);
+    Route::get('/outbound-orders/{order}/picking',[\App\Http\Controllers\Api\V1\PickingController::class,'show']);
+    Route::post('/outbound-orders/{order}/picking/claim',[\App\Http\Controllers\Api\V1\PickingController::class,'claim']);
+    Route::post('/outbound-orders/{order}/picking/release',[\App\Http\Controllers\Api\V1\PickingController::class,'release']);
+    Route::post('/outbound-orders/{order}/picking/scan',[\App\Http\Controllers\Api\V1\PickingController::class,'scan']);
+    Route::post('/outbound-orders/{order}/picking/stage',[\App\Http\Controllers\Api\V1\PickingController::class,'stage']);
+    Route::post('/outbound-orders/{order}/picking/line',[\App\Http\Controllers\Api\V1\PickingController::class,'update']);
+    Route::post('/outbound-orders/{order}/confirm',[WmsController::class,'outboundConfirm']);
+    Route::post('/outbound-orders/{order}/cancel',[WmsController::class,'outboundCancel']);
+    Route::post('/outbound-orders/{order}/dispatch',[WmsController::class,'dispatch']);
+    Route::get('/shipments',[WmsController::class,'shipments']);
+    Route::get('/shipments/{shipment}',[WmsController::class,'shipment']);
+});
