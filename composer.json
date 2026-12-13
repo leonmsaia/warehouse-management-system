@@ -2,6 +2,7 @@
     "name": "minerva/wms",
     "type": "project",
     "description": "Warehouse Management System",
+    "license": "MIT",
     "keywords": [
         "wms",
         "warehouse",

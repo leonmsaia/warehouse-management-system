@@ -61,6 +61,6 @@ El contenedor de pruebas usa MySQL temporal, sin puertos publicados y con parám
 - [Picking, importación y etiquetas](docs/operaciones-picking-importacion-etiquetas.md)
 - [Seguridad y reporte de problemas](SECURITY.md)
 
-## Estado de licencia
+## Licencia
 
-La aplicación contiene código recuperado y dependencias de terceros. La licencia del código propio y los derechos de redistribución deben confirmarse antes de publicar. JsBarcode se distribuye con su aviso MIT en `public/js/JsBarcode.LICENSE`; las licencias de dependencias se indican en los paquetes y sus archivos de bloqueo.
+El código propio se distribuye bajo la [licencia MIT](LICENSE). Las dependencias y los componentes de terceros conservan sus respectivas licencias y avisos: JsBarcode incluye su aviso MIT en `public/js/JsBarcode.LICENSE`; las licencias de las dependencias se indican en sus paquetes y archivos de bloqueo.
