@@ -1,6 +1,6 @@
 # Warehouse Management System
 
-Aplicación independiente para administrar depósitos, existencias y operaciones de entrada y salida. El nombre definitivo del producto está pendiente. Esta versión está preparada como proyecto de portfolio y laboratorio; no está validada para producción ni para operar inventario real.
+Aplicación independiente para administrar depósitos, existencias y operaciones de entrada y salida. El WMS está disponible para implementar en operaciones de depósito; cada puesta en marcha requiere preparar la infraestructura, la seguridad y los respaldos según las necesidades de la operación. El nombre definitivo del producto está pendiente.
 
 ## Funciones
 
@@ -10,7 +10,7 @@ Aplicación independiente para administrar depósitos, existencias y operaciones
 - Importación validada de productos CSV, exportaciones de inventario y etiquetas Code 128 imprimibles.
 - API HTTP versionada con tokens, permisos e idempotencia en operaciones de escritura. Incluye documentación en `/documentation/api` tras iniciar sesión.
 
-No incluye facturación ni pagos. La integración con una aplicación comercial está pendiente; la API no es por sí sola un conector terminado. La importación todavía no carga ubicaciones ni saldos. La lectura e impresión con hardware real no fueron verificadas.
+No incluye facturación ni pagos. La integración con una aplicación comercial está pendiente; la API no es por sí sola un conector terminado. La importación todavía no carga ubicaciones ni saldos. El propietario informa que probó satisfactoriamente la lectura y la impresión con un lector y una impresora genéricos; la compatibilidad con otros dispositivos requiere verificación.
 
 ## Arranque local con Docker
 
@@ -53,7 +53,7 @@ docker compose -p wms-tests -f compose.test.yaml run --rm tests
 docker compose -p wms-tests -f compose.test.yaml down
 ```
 
-El contenedor de pruebas usa MySQL temporal, sin puertos publicados y con parámetros exclusivos. Al detenerlo se descarta su base. `phpunit.xml` ejecuta la suite `tests/Recovery`; las pruebas heredadas de `tests/Feature` no están incluidas y no se presentan como aprobadas. Las pruebas automatizadas no sustituyen una prueba con usuarios ni con dispositivos físicos.
+El contenedor de pruebas usa MySQL temporal, sin puertos publicados y con parámetros exclusivos. Al detenerlo se descarta su base. `phpunit.xml` ejecuta la suite `tests/Recovery`; las pruebas heredadas de `tests/Feature` no están incluidas y no se presentan como aprobadas. Las pruebas automatizadas no sustituyen la validación de los procesos ni la compatibilidad de los dispositivos utilizados en cada instalación.
 
 ## Documentación
 
